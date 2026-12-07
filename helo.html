@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumen de Compra</title>
+    <style>
+        body{
+            background-color:#C9A897 ;
+        }
+.boton {
+    display: inline-block;
+    background: #80513b;
+    color: white;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: #bd7772;
+    transform: translateY(-2px);
+}
+    .ticket {
+    max-width: 550px;
+    margin: 30px auto;
+    background: #fffdf8;
+    border: 2px dashed #a87959;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: left;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.ticket h2, .ticket h3 {
+    text-align: center;
+}
+
+.ticket hr {
+    border: none;
+    border-top: 1px dashed #b99b83;
+    margin: 15px 0;
+}
+
+.total {
+    background: #f2dfcb;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    color: #633b2c;
+}
+    </style>
+</head>
+<body background-color="#C9A897">
+    <center>
+<section class="pantalla" id="ticketPantalla">
+
+    <div class="ticket" id="ticket">
+
+        <h2> Pastelería América</h2>
+        <h3>TICKET DE COMPRA</h3>
+
+        <p style="text-align:center">
+            ¡Gracias por tu compra!
+        </p>
+
+        <hr>
+
+        <p><b>Cliente:</b> <span id="tNombre"></span></p>
+        <p><b>Producto:</b> <span id="tProducto"></span></p>
+        <p><b>Tamaño:</b> <span id="tTamano"></span></p>
+        <p><b>Cantidad:</b> <span id="tCantidad"></span></p>
+        <p><b>Precio por pastel:</b> $<span id="tPrecio"></span> MXN</p>
+        <p><b>Fecha de entrega:</b> <span id="tFecha"></span></p>
+        <p><b>Decoración:</b> <span id="tDecoracion"></span></p>
+
+        <hr>
+
+        <h3 class="total">
+            TOTAL A PAGAR: $<span id="tTotal"></span> MXN
+        </h3>
+
+        <p style="text-align:center; margin:15px">
+            ¡Esperamos que disfrutes tu pastel!
+        </p>
+<br><button class="boton"><a href="tick.html">Volver</a></button>
+    <br>
+    <button class="boton"><a href="file:///D:/cvfbxf/startbootstrap-freelancer-gh-pages%20(8)/startbootstrap-freelancer-gh-pages/index.html">Principal</a></button>
+
+    <script>
+    const compraGuardada = localStorage.getItem("compraGuardada");
+
+if (compraGuardada) {
+
+    const compra = JSON.parse(compraGuardada);
+
+    document.getElementById("tNombre").textContent = compra.nombre;
+    document.getElementById("tProducto").textContent = compra.producto;
+    document.getElementById("tTamano").textContent = compra.tamano;
+    document.getElementById("tCantidad").textContent = compra.cantidad;
+    document.getElementById("tPrecio").textContent = compra.precio;
+    document.getElementById("tFecha").textContent = compra.fecha;
+    document.getElementById("tDecoracion").textContent = compra.decoracion;
+    document.getElementById("tTotal").textContent = compra.total;
+
+} else {
+
+    document.getElementById("ticket").textContent =
+        "No se registró ninguna compra.";
+
+};
+document.getElementById('pagar').addEventListener('click', () => {
+    const n1 = Number(document.getElementById('tProducto').value);
+    const n2 = Number(document.getElementById('tCantidad').value);
+    const n3 = Number(document.getElementById('ttamaño').value);
+
+    const resultado = n1 + n2 + n3;
+
+    document.getElementById('total').value = resultado;
+    document.getElementById('comprar').style.display = 'inline-block';
+});
+
+btnComprar.addEventListener('click', () => {
+    const totalIngresado = inputTotal.value;
+
+    if (totalIngresado.trim() === "" || Number(totalIngresado) <= 0) {
+        document.getElementById("res").textContent = "El total a pagar debe ser mayor a 0";
+        return;
+    }
+
+    localStorage.setItem('totalGuardado', totalIngresado);
+    window.location.href = 'VARIABLEPASOTICKET.html';
+});
+</script>
+<p>Revise el ticket</p>
+    <script>
+        alert("Esta de acuerdo que este es su peido?");
+        const nombre=prompt("Escriba su nombre para confirmar");
+        const aceptar=confirm("hola " +nombre+ " Confirmamos que si es su pedido");
+        if(aceptar){
+            alert("perfecto elegiste aceptar y tu pedido ya esta");
+        }else{
+            alert("ups. . . intentalo otra vez");
+        }
+    </script>
+</div>
+</section>
+</center>
+</body>
+</html>

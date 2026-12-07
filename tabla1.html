@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+</head>
+<body>
+<input type="Number" id="num"><div id="res"></div>
+<button id="fun">generar tabla</button>
+<script>
+	document.getElementById("fun").addEventListener("click",()=>{
+		const numero=Number(document.getElementById("num").value);
+		const contenedor=document.getElementById("res");
+		contenedor.textContent="tabla del"+numero;
+		const lista=document.createElement("ul");
+		let mul=1;
+		while(mul<=10){
+			const operacion=numero+mul;
+			const item=document.createElement("li");
+			item.textContent=numero+"x"+mul+"="+operacion;
+			lista.appendChild(item);
+			mul++;
+			contenedor.appendChild(lista);}
+	});
+</script>
+</body>
+</html>

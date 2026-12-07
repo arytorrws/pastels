@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket</title>
+    <style>
+        body{
+            background-color:#C9A897 ;
+        }
+.boton {
+    display: inline-block;
+    background: #80513b;
+    color: white;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: #bd7772;
+    transform: translateY(-2px);
+}
+    .ticket {
+    max-width: 550px;
+    margin: 30px auto;
+    background: #fffdf8;
+    border: 2px dashed #a87959;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: left;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.ticket h2, .ticket h3 {
+    text-align: center;
+}
+
+.ticket hr {
+    border: none;
+    border-top: 1px dashed #b99b83;
+    margin: 15px 0;
+}
+
+.total {
+    background: #f2dfcb;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    color: #633b2c;
+}
+    </style>
+</head>
+<body background-color="#C9A897">
+    <section class="pantalla" id="ticketPantalla">
+
+    <div class="ticket" id="ticket">
+    <section class="pantalla" id="compra">
+
+    <h2>Menú de compra</h2>
+
+    <p class="descripcion">
+        Completa tus datos para realizar tu pedido.
+    </p>
+
+    <form id="formulario">
+
+        <label>Nombre del cliente:</label>
+        <input type="text" id="nombre"
+               placeholder="Escribe tu nombre" required>
+               <br>
+
+        <label>Selecciona tu pastel:</label>
+
+        <select id="producto" required>
+            <option value="" data-precio="0">Elige un pastel</option>
+            <option value="Pastel de Chocolate" data-precio="350">Pastel de Chocolate - $350</option>
+            <option value="Pastel de Cumpleaños" data-precio="420">Pastel de Cumpleaños - $420</option>
+            <option value="Pastel de Fresa" data-precio="380">Pastel de Fresa - $380</option>
+            <option value="cupcakes" data-precio="80">cupcakes - $80</option>
+            <option value="Pastel Tres Leches" data-precio="390">Tiramisu - $390</option>
+        </select>
+<br>
+        <label>Tamaño:</label>
+
+        <select id="tamano" required>
+            <option value="" data-multiplicador="0">Selecciona tamaño</option>
+            <option value="Chico" data-multiplicador="0.75">Chico</option>
+            <option value="Mediano" data-multiplicador="1">Mediano</option>
+            <option value="Grande" data-multiplicador="1.3">Grande</option>
+        </select>
+<br>
+        <label>Cantidad:</label>
+        <input type="number" id="cantidad"
+               min="1" max="20" value="1" required>
+<br>
+        <label>Fecha de entrega:</label>
+        <input type="date" id="fecha" required>
+<br>
+        <label>Decoración o mensaje:</label>
+        <br>
+        <textarea id="decoracion" rows="3"
+                  placeholder="Escribe los detalles"></textarea>
+<br>
+        <button type="submit" class="boton">
+            Enviar pedido
+        </button>
+      <button class="boton" id="btn1"><a href="file:///C:/Users/anyde/OneDrive/Documents/nuevo%20proyecto2/index.html">Principal</a></button>
+
+    </form>
+</section>
+<script>
+    
+document.getElementById("formulario").addEventListener("submit", (evento) => {
+
+    evento.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const producto = document.getElementById("producto");
+    const tamano = document.getElementById("tamano");
+    const cantidad = Number(document.getElementById("cantidad").value);
+    const fecha = document.getElementById("fecha").value;
+    const decoracion = document.getElementById("decoracion").value;
+
+    const precioBase = Number(
+        producto.options[producto.selectedIndex].dataset.precio
+    );
+
+    const multiplicador = Number(
+        tamano.options[tamano.selectedIndex].dataset.multiplicador
+    );
+
+    const precioFinal = Math.round(precioBase * multiplicador);
+    const total = precioFinal * cantidad;
+
+    const compra = {
+        nombre: nombre,
+        producto: producto.value,
+        tamano: tamano.value,
+        cantidad: cantidad,
+        precio: precioFinal,
+        fecha: fecha,
+        decoracion: decoracion || "Sin decoración adicional",
+        total: total
+    };
+
+    localStorage.setItem("compraGuardada", JSON.stringify(compra));
+
+    window.location.href = "helo.html";
+});
+</script>
+<h1>¡Su pedido esta por realizarse!</h1>
+    <script>
+        alert("Esta por por realizar su peido?");
+        const nombre=prompt("Escriba su nombre para confirmar");
+        const aceptar=confirm("hola "+nombre+ "Confirmamos que si es su pedido");
+        if(aceptar){
+            alert("perfecto elegiste aceptar ya puedes realizarlo. . .");
+        }else{
+            alert("ups. . . intentalo otra vez");
+        }
+    </script>
+</div>
+</center>
+</body>
+</html>
